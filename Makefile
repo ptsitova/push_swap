@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/12/29 17:08:50 by ptsitova      #+#    #+#                  #
-#    Updated: 2025/12/29 17:27:35 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/01/13 15:33:23 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,17 +14,17 @@ CC = cc
 CFLAGS = -Wall -Werror -Wextra
 RM = rm -f
 NAME = libft_push_swap.a
-LIBFTPRINTF = ft_printf/libftprintf.a
-LIBS = -I. -lftprintf -L.
-SRC = ft_printf.c write_character.c write_string.c write_number.c write_pointer.c \
-ft_putnbr_base.c write_unsigned_integer.c
+LIBFTPRINTF = libft/ft_printf/libftprintf.a
+LIBS = -I. -lft_push_swap -L.
+SRC = push_swap.c swap_a.c \
+
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)
 
 all: $(NAME)
 
 $(LIBFTPRINTF):
-	make -C ./libft
+	make -C ./libft/ft_printf
 
 -include $(DEPS)
 
@@ -47,16 +47,16 @@ clean:
 	$(RM) $(OBJ)
 	$(RM) $(DEPS)
 	$(RM) -r objects/
-	make -C ./libft clean
+	make -C ./libft/ft_printf clean
 
 fclean: clean
 	$(RM) $(NAME)
-	make -C ./libft fclean
+	make -C ./libft/ft_printf fclean
 
 re: fclean
 	$(MAKE) all
 
-TEST_FILES = main.c
+TEST_FILES = push_swap.c
 
 tests: $(NAME)
 	$(CC) $(CFLAGS) $(TEST_FILES) $(LIBS)
