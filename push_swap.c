@@ -6,12 +6,11 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/13 14:17:15 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/20 14:52:54 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static t_node	*ft_create_node(int input)
 {
@@ -24,6 +23,7 @@ static t_node	*ft_create_node(int input)
 	}
 	node->data = input;
 	node->next = NULL;
+	node->previous = NULL;
 	return (node);	
 }
 
@@ -31,45 +31,63 @@ static void	ft_add_to_list(t_node **stack, t_node *new)
 {
 	t_node *current;
 	
-	if(*stack == NULL)
+	if(*stack == NULL) // create a 1-node circle.
 	{
 		*stack = new;
+		new->next = new;
+		new->previous = new;
 		return ;
 	}
-	current = *stack;
-	while (current->next)
-	{
-		current = current->next;
-	}
+	current = (*stack)->previous;
 	current->next = new;
+	new->previous = current;
+	new->next = *stack;
+	(*stack)->previous = new;
 }
 
-void	create_index(t_node **stack)
+// a - AA - B - c - d
+
+void	create_index(t_node **stack, int length)
 {
 	t_node	*current;
 	int		i;
 	
 	current = *stack;
 	i = 0;
-	while (current)
+	while (length > 0)
 	{
 		current->index = i;
-		i++;
+		
 		current = current->next;
+		length--;
+		i++;
 	}
 }
 
-void	check_stack(t_node **stack)
+void	check_stack(t_stack *stacks, int length)
 {
 	t_node *current;
 	
-	current = *stack;
-	while (current)
+	current = stacks->stack_a;
+	if(current == NULL)
+	{
+		printf("List is empty\n");
+		return ;
+	}
+	// // traverse till last node in LL
+	// while (current->next != stacks->stack_a)
+	// 	{
+	// 	printf("input: %i - index: %i\n", current->data, current->index);
+	// 	current = current->next;
+	// 	length--;
+	// 	}
+	while (length > 0)
 	{
 		printf("input: %i - index: %i\n", current->data, current->index);
 		current = current->next;
+		length--;
 	}
-	if(current == NULL)
+	if(length == 0)
 	{
 		printf("end of stack\n");
 	}
@@ -81,13 +99,11 @@ int	main(int ac, char *av[])
 	t_node	*stack_b;
 	t_stack	stacks;
 	int		nb_el;
+	int length;
 	
 	stack_a = NULL;
 	stack_b = NULL;
 	nb_el = 1;
-	stacks.stack_a = stack_a;
-	stacks.stack_b = stack_b; //point to NULL. Does it point to null already?
-	
 	if(ac < 2)
 	{
 		printf("wrong!");
@@ -97,7 +113,11 @@ int	main(int ac, char *av[])
 		ft_add_to_list(&stack_a, ft_create_node(ft_atoi(av[nb_el])));
 		nb_el++;
 	}
-	create_index(&stack_a);
-	check_stack(&stack_a);
+	length = nb_el - 1;
+	stacks.stack_a = stack_a;
+	stacks.stack_b = stack_b;//point to NULL. Does it point to null already?
+	create_index(&stack_a, length);
+	swap_stack(&stacks, STACK_A);
+	check_stack(&stacks, length);
 	return (0);	
 }
