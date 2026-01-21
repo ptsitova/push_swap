@@ -30,7 +30,7 @@ t_node	*disconnect_src_head(t_node **src)
 	return (src_head);
 }
 
-void	push(t_node **src, t_node **dst) {
+void	push_node(t_node **src, t_node **dst) {
 	t_node	*node_to_push;
 	t_node	*dst_head;
 
