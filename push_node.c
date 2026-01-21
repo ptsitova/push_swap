@@ -30,10 +30,11 @@ t_node	*disconnect_src_head(t_node **src)
 	return (src_head);
 }
 
-void	push_node(t_node *node_to_push, t_node **dst)
-{							//inserts node as head of *dst, handles one-element case 
+void	push(t_node **src, t_node **dst) {
+	t_node	*node_to_push;
 	t_node	*dst_head;
-	
+
+	node_to_push = disconnect_src_head(src); //removes the head from source
 	dst_head = *dst;
 	if(dst_head == NULL)//	 Add node to destination if dest was empty
 	{
