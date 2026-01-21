@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/20 10:25:20 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/21 18:05:20 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,13 @@
 # include <stdlib.h>
 # include <stdio.h>
 
+# define NOT_YET_SORTED -1
+
 typedef	enum
 {
 	STACK_A,
 	STACK_B
-}	Stack;
+}	e_stack;
 
 typedef struct s_node
 {
@@ -38,8 +40,10 @@ typedef struct s_stack
 	t_node	*stack_b;
 }			t_stack;
 
-void	swap_stack(t_stack *stacks, Stack A_or_B);
-void	push_stack(t_stack *stacks, Stack A_or_B);
+void	swap_stack(t_stack *stacks, e_stack A_or_B);
+void	push_node(t_node *node_to_push, t_node **dst);
+t_node	*disconnect_src_head(t_node **src);
+void	rotate_stack(t_stack *stacks, e_stack A_or_B);
 
 
 #endif

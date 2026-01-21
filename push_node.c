@@ -1,0 +1,50 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        ::::::::            */
+/*   push_node.c                                        :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2026/01/20 10:24:20 by ptsitova      #+#    #+#                 */
+/*   Updated: 2026/01/21 11:56:01 by ptsitova      ########   odam.nl         */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+t_node	*disconnect_src_head(t_node **src)
+{							// disconnect src_head from the src_stack
+	t_node	*src_head;
+	t_node	*second_node;
+								//		   Z - A - B  ||  Y - C - D
+	src_head = *src;
+	if(src_head->next == src_head)// handle one element in source stack
+	{
+		*src = NULL;
+		return (src_head);
+	}
+	second_node = src_head->next;// handle multiple elements in source stack
+	src_head->previous->next = second_node;//		Z -> B
+	second_node->previous = src_head->previous;//	Z <- B
+	*src = second_node;
+	return (src_head);
+}
+
+void	push_node(t_node *node_to_push, t_node **dst)
+{							//inserts node as head of *dst, handles one-element case 
+	t_node	*dst_head;
+	
+	dst_head = *dst;
+	if(dst_head == NULL)//	 Add node to destination if dest was empty
+	{
+		node_to_push->next = node_to_push;
+		node_to_push->previous = node_to_push;
+		*dst = node_to_push;
+		return ;
+	}
+	dst_head->previous->next = node_to_push;//		Y -> A   // move src_head to dest_stack
+	node_to_push->previous = dst_head->previous;//	Y <- A
+	node_to_push->next = dst_head;//				A -> C
+	dst_head->previous = node_to_push;//			C -> A
+	*dst = node_to_push;
+}

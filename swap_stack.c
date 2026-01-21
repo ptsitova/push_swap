@@ -6,13 +6,13 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/13 14:20:33 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/20 11:16:41 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/21 17:44:03 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap_stack(t_stack *stacks, Stack A_or_B)
+void	swap_stack(t_stack *stacks, e_stack A_or_B)
 {
 	t_node	*current;
 	t_node	*tmp_second;
