@@ -28,22 +28,23 @@ static t_node	*ft_create_node(int input)
 	return (node);	
 }
 
-static void	ft_add_to_list(t_node **stack, t_node *new)
+static void	ft_add_to_list(t_node **stack, t_node *new_node)
 {
-	t_node *current;
+	const t_node	*first_node = *stack;
+	t_node			*last_node;
 	
-	if (*stack == NULL) // create a 1-node circle.
+	if (first_node == NULL) // create a 1-node circle.
 	{
-		*stack = new;
-		new->next = new;
-		new->previous = new;
+		first_node = new_node; // check if first_node works here or if you need *stack instead
+		first_node->next = new_node;
+		first_node->previous = new_node;
 		return ;
 	}
-	current = (*stack)->previous;
-	current->next = new;
-	new->previous = current;
-	new->next = *stack;
-	(*stack)->previous = new;
+	last_node = first_node->previous;
+	last_node->next = new_node;
+	new_node->previous = last_node;
+	new_node->next = first_node;
+	first_node->previous = new_node;
 }
 
 void	create_index(t_node **stack, int length)
