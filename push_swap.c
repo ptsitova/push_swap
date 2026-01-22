@@ -49,17 +49,26 @@ static void	ft_add_to_list(t_node **stack, t_node *new_node)
 
 void	create_index(t_node **stack, int length)
 {
+	t_node	*min;
 	t_node	*current;
-	int		i;
+	int		i     = 0;
+	int		index = 0;
 	
-	current = *stack;
-	i = -1;
-	while (length > 0)
+	min = *stack;
+	current = min->next;
+	while (index < length)
 	{
-		current->index = i;
-		
-		current = current->next;
-		length--;
+		i = 0;
+		while (i < length)
+		{
+			if (current->index == -1 && current->data < min->data) {
+				min = current;
+			}
+			current = current->next;
+			i++;
+		}
+		min->index = index;
+		index++;
 	}
 }
 
