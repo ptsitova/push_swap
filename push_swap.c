@@ -75,53 +75,27 @@ void	create_index(t_node **stack, int length)
 	}
 }
 
-void	check_stack(t_stack *stacks, e_stack A_or_B)
+void	check_stack(t_node **stack, char A_or_B)
 {
 	t_node	*current;
-	int		length = 1;
 	
-	if (A_or_B == STACK_B)
-	{
-		current = stacks->stack_b;
-		printf("------- B -------\n");
-	}
-	else
-	{
-		current = stacks->stack_a;
-		printf("------- A -------\n");
-	}
+	current = *stack;
+	printf("------- %c -------\n", A_or_B);
+	
 	if(current == NULL)
 	{
 		printf("--Stack is empty--\n");
 		return ;
 	}
-	if (A_or_B == STACK_B)
-	{
-		while (current->next != stacks->stack_b)// traverse till last node in struct, used to count the length
-		{
-			current = current->next;
-			length++;
-		}
-	}
-	else
-	{
-		while (current->next != stacks->stack_a)// traverse till last node in struct, used to count the length
-		{
-			current = current->next;
-			length++;
-		}
-	}
-	current = current->next;
-	while (length > 0)
+	while (current->next != *stack) // traverse till last node in struct, used to count the length
 	{
 		printf("nb: %i - index: %i\n", current->data, current->index);
 		current = current->next;
-		length--;
 	}
-	if(length == 0)
-	{
-		printf("--end of stack--\n");
-	}
+	current = current->next;
+	printf("nb: %i - index: %i\n", current->data, current->index);
+	
+	printf("--end of stack--\n");
 }
 
 int	main(int ac, char *av[])
@@ -144,23 +118,23 @@ int	main(int ac, char *av[])
 	}
 	create_index(&stacks.stack_a, length);
 	sa(&stacks);
-	check_stack(&stacks, STACK_A);
+	check_stack(&stacks.stack_a, 'A');
 	pb(&stacks);
 	pb(&stacks);
 	pb(&stacks);
-	check_stack(&stacks, STACK_B);
+	check_stack(&stacks.stack_b, 'B');
 	sb(&stacks);
 	ss(&stacks);
 	rb(&stacks);
 	rrb(&stacks);
-	check_stack(&stacks, STACK_B);
+	check_stack(&stacks.stack_b, 'B');
 	rrr(&stacks);
 	rra(&stacks);
-	check_stack(&stacks, STACK_A);
+	check_stack(&stacks.stack_a, 'A');
 	pa(&stacks);
-	check_stack(&stacks, STACK_A);
+	check_stack(&stacks.stack_a, 'A');
 	rr(&stacks);
 	ra(&stacks);
-	check_stack(&stacks, STACK_A);
+	check_stack(&stacks.stack_b, 'B');
 	return (0);	
 }
