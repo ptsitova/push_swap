@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/12/29 17:08:50 by ptsitova      #+#    #+#                  #
-#    Updated: 2026/01/21 14:37:46 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/01/22 17:05:49 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ RM = rm -f
 NAME = libft_push_swap.a
 LIBFTPRINTF = libft/ft_printf/libftprintf.a
 LIBS = -I. -lft_push_swap -L.
-SRC = push_swap.c swap_stack.c push_node.c rotate_stack.c\
+SRC = push_swap.c swap_stack.c push_node.c rotate_stack.c reverse_rotate_stack.c\
 
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)

@@ -6,30 +6,39 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/21 12:01:42 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/21 17:44:03 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/22 17:55:02 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rotate_stack(t_stack *stacks, e_stack A_or_B)
+// Z <-> A <-> B <-> C
+// C <-> Z <-> A <-> B
+
+static void	reverse_rotate_stack(t_node **stack)
 {
-	t_node	*current;
-	t_node	*tmp_last;
-	
-	if(A_or_B == STACK_B)
-		current = stacks->stack_b;
-	else
-		current = stacks->stack_a;
-	if(current == NULL || current->next == current)// Nothing to swap if source is empty or 1 element
+	if((*stack) == NULL || (*stack)->next == (*stack))// Nothing to swap if source is empty or 1 element
 	{
 		return ;
 	}
-	tmp_last = current->previous;
-	if(A_or_B == STACK_B)
-		stacks->stack_b = tmp_last;
-	else
-		stacks->stack_a = tmp_last;//			head -> Z
+	*stack = (*stack)->previous;
 }
-// Z <-> A <-> B <-> C
-// C <-> Z <-> A <-> B
+
+void	rra(t_stack *stacks)
+{
+	reverse_rotate_stack(&stacks->stack_a);
+	ft_printf("rra\n");
+}
+
+void	rrb(t_stack *stacks)
+{
+	reverse_rotate_stack(&stacks->stack_b);
+	ft_printf("rrb\n");
+}
+
+void rrr(t_stack *stacks)
+{
+	reverse_rotate_stack(&stacks->stack_a);
+	reverse_rotate_stack(&stacks->stack_b);
+	ft_printf("rrr\n");
+}

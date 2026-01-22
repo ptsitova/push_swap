@@ -6,13 +6,13 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/20 10:24:20 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/21 11:56:01 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/22 17:54:05 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_node	*disconnect_src_head(t_node **src)
+static t_node	*disconnect_src_head(t_node **src)
 {							// disconnect src_head from the src_stack
 	t_node	*src_head;
 	t_node	*second_node;
@@ -30,7 +30,8 @@ t_node	*disconnect_src_head(t_node **src)
 	return (src_head);
 }
 
-void	push_node(t_node **src, t_node **dst) {
+static void	push_node(t_node **src, t_node **dst)
+{
 	t_node	*node_to_push;
 	t_node	*dst_head;
 
@@ -48,4 +49,24 @@ void	push_node(t_node **src, t_node **dst) {
 	node_to_push->next = dst_head;//				A -> C
 	dst_head->previous = node_to_push;//			C -> A
 	*dst = node_to_push;
+}
+
+void	pb(t_stack *stacks)
+{
+	if(stacks->stack_a == NULL)// Nothing to push if source is empty
+	{
+		return ;
+	}
+	push_node(&stacks->stack_a, &stacks->stack_b);
+	ft_printf("pb\n");
+}
+
+void	pa(t_stack *stacks)
+{
+	if(stacks->stack_b == NULL)// Nothing to push if source is empty
+	{
+		return ;
+	}
+	push_node(&stacks->stack_b, &stacks->stack_a);
+	ft_printf("pa\n");
 }

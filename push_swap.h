@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/21 18:05:20 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/22 17:54:41 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,24 @@ typedef struct s_stack
 	t_node	*stack_b;
 }			t_stack;
 
-void	swap_stack(t_stack *stacks, e_stack A_or_B);
-void	push_node(t_node *node_to_push, t_node **dst);
-t_node	*disconnect_src_head(t_node **src);
-void	rotate_stack(t_stack *stacks, e_stack A_or_B);
-
+void	ra(t_stack *stacks);
+void	rb(t_stack *stacks);
+void	rr(t_stack *stacks);
+void	rra(t_stack *stacks);
+void	rrb(t_stack *stacks);
+void	rrr(t_stack *stacks);
+void	sa(t_stack *stacks);
+void	sb(t_stack *stacks);
+void	ss(t_stack *stacks);
+void	pb(t_stack *stacks);
+void	pa(t_stack *stacks);
 
 #endif
+
+// read about ENUM - Enum is short for "enumerations", which means "specifically listed".
+// An enum is a special type that represents a group of constants (unchangeable values).
+// Always starts with 0, if the values were not changed. When only first value was changed,
+// the rest will become +1 after it automatically.
+
+// Swapping data  and indexes is easier, because it is not nesessary to swap pointers and whole nodes
+// for this function. Plus swapping pointers will mean that I need to rewrite the head of the stack too.
