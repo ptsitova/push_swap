@@ -92,18 +92,15 @@ void	check_stack(t_stack *stacks)
 	}
 }
 
-// static void	pb(t_stack *stacks)
-// {
-// 	t_node *disconnected_src_head;
-	
-// 	if(stacks->stack_a == NULL)// Nothing to push if source is empty
-// 	{
-// 		return ;
-// 	}
-// 	disconnected_src_head = disconnect_src_head(&stacks->stack_a);//removes the head from source
-// 	push_node(disconnected_src_head, &stacks->stack_b);
-// 	ft_printf("pb\n");
-// }
+static void	pb(t_stack *stacks)
+{
+	if(stacks->stack_a == NULL)// Nothing to push if source is empty
+	{
+		return ;
+	}
+	push_node(&stacks->stack_a, &stacks->stack_b);
+	ft_printf("pb\n");
+}
 
 // static void	pa(t_stack *stacks)
 // {
