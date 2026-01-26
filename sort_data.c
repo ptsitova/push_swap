@@ -18,6 +18,14 @@ static void	sort_if_three_nodes(t_stack *stacks)
 	const int	b = stacks->stack_a->next->index;
 	const int	c = stacks->stack_a->previous->index;
 
+	/*
+
+		a: 7
+		b: 6
+		c: 5
+
+		*/
+
 	if (a > b && b < c && a < c)
 		sa(stacks);
 	else if (a > b && b > c)
@@ -27,7 +35,7 @@ static void	sort_if_three_nodes(t_stack *stacks)
 	}
 	else if (a > b && b < c && a > c)
 		ra(stacks);
-	else if (a < b && b > c && a < c)
+	else if (a < b && b > c)
 	{
 		sa(stacks);
 		ra(stacks);
