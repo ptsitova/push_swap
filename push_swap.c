@@ -12,37 +12,35 @@
 
 #include "push_swap.h"
 
-static int	check_if_input_is_valid(char *input)
+static int	input_is_valid(char *input)
 {
 	int			i;
 	long		number;
-	const bool	valid = true;
-	const bool	not_valid = false;
 
 	if (!input || !*input)
-		return (not_valid);
+		return (false);
 	i = 0;
 	if (input[i] == '-')
 		i++;
 	if (!input[i])
-		return (not_valid);
+		return (false);
 	while (input[i])
 	{
 		if (!ft_isdigit(input[i]))
-			return (not_valid);
+			return (false);
 		i++;
 	}
 	number = ft_atol(input);
 	if (number < INT_MIN || number > INT_MAX)
-		return (not_valid);
-	return (valid);
+		return (false);
+	return (true);
 }
 
 static t_node	*create_node(int input)
 {
 	t_node	*node;
 
-	node = malloc(sizeof * node);
+	node = malloc(sizeof(*node));
 	if (node == NULL)
 	{
 		return (NULL);
@@ -65,22 +63,22 @@ static int	add_to_list(t_node **stack, t_node *new_node)
 		*stack = new_node;
 		(*stack)->next = new_node;
 		(*stack)->previous = new_node;
-		return (1);
+		return (true);
 	}
 	while (first_node->next != *stack) // traverse till last node in struct, used to count the length
 	{
 		if (first_node->data == new_node->data) //check for duplicates
-			return (0);
+			return (false);
 		first_node = first_node->next;
 	}
 	if (first_node->data == new_node->data)
-		return (0);
+		return (false);
 	last_node = first_node;
 	last_node->next = new_node;
 	new_node->previous = last_node;
 	new_node->next = *stack;
 	(*stack)->previous = new_node;
-	return (1);
+	return (true);
 }
 
 static void	create_index(t_node **stack, int length)
@@ -123,8 +121,8 @@ int	main(int ac, char *av[])
 	i = 1;
 	while (av[i])
 	{
-		if (!check_if_input_is_valid(av[i])
-			|| !add_to_list(&stacks.stack_a, create_node(ft_atoi(av[i]))))
+		if (input_is_valid(av[i]) == false
+			|| add_to_list(&stacks.stack_a, create_node(ft_atoi(av[i]))) == false)
 		{
 			write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
 			return (1);//program failed
