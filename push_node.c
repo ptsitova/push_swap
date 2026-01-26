@@ -6,19 +6,19 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/20 10:24:20 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/22 17:54:05 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/26 11:29:19 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 static t_node	*disconnect_src_head(t_node **src)
-{							// disconnect src_head from the src_stack
+{
 	t_node	*src_head;
 	t_node	*second_node;
 								//		   Z - A - B  ||  Y - C - D
 	src_head = *src;
-	if(src_head->next == src_head)// handle one element in source stack
+	if (src_head->next == src_head) // handle one element in source stack
 	{
 		*src = NULL;
 		return (src_head);
@@ -37,7 +37,7 @@ static void	push_node(t_node **src, t_node **dst)
 
 	node_to_push = disconnect_src_head(src); //removes the head from source
 	dst_head = *dst;
-	if(dst_head == NULL)//	 Add node to destination if dest was empty
+	if (dst_head == NULL) //	 Add node to destination if dest was empty
 	{
 		node_to_push->next = node_to_push;
 		node_to_push->previous = node_to_push;
@@ -53,7 +53,7 @@ static void	push_node(t_node **src, t_node **dst)
 
 void	pb(t_stack *stacks)
 {
-	if(stacks->stack_a == NULL)// Nothing to push if source is empty
+	if (stacks->stack_a == NULL) // Nothing to push if source is empty
 	{
 		return ;
 	}
@@ -63,7 +63,7 @@ void	pb(t_stack *stacks)
 
 void	pa(t_stack *stacks)
 {
-	if(stacks->stack_b == NULL)// Nothing to push if source is empty
+	if (stacks->stack_b == NULL) // Nothing to push if source is empty
 	{
 		return ;
 	}

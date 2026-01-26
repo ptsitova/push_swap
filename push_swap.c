@@ -6,17 +6,43 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/22 17:53:12 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/26 16:28:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_node	*ft_create_node(int input)
+static int	check_if_input_is_valid(char *input)
+{
+	int			i;
+	long		number;
+	const bool	valid = true;
+	const bool	not_valid = false;
+
+	if (!input || !*input)
+		return (not_valid);
+	i = 0;
+	if (input[i] == '-')
+		i++;
+	if (!input[i])
+		return (not_valid);
+	while (input[i])
+	{
+		if (!ft_isdigit(input[i]))
+			return (not_valid);
+		i++;
+	}
+	number = ft_atol(input);
+	if (number < INT_MIN || number > INT_MAX)
+		return (not_valid);
+	return (valid);
+}
+
+static t_node	*create_node(int input)
 {
 	t_node	*node;
-	
-	node = malloc(sizeof *node);
+
+	node = malloc(sizeof * node);
 	if (node == NULL)
 	{
 		return (NULL);
@@ -25,36 +51,45 @@ static t_node	*ft_create_node(int input)
 	node->index = NOT_YET_SORTED;
 	node->next = NULL;
 	node->previous = NULL;
-	return (node);	
+	return (node);
 }
 
-static void	ft_add_to_list(t_node **stack, t_node *new_node)
+static int	add_to_list(t_node **stack, t_node *new_node)
 {
 	t_node	*first_node;
 	t_node	*last_node;
-	
+
 	first_node = *stack;
 	if (first_node == NULL) // create a 1-node circle.
 	{
 		*stack = new_node;
 		(*stack)->next = new_node;
 		(*stack)->previous = new_node;
-		return ;
+		return (1);
 	}
-	last_node = first_node->previous;
+	while (first_node->next != *stack) // traverse till last node in struct, used to count the length
+	{
+		if (first_node->data == new_node->data) //check for duplicates
+			return (0);
+		first_node = first_node->next;
+	}
+	if (first_node->data == new_node->data)
+		return (0);
+	last_node = first_node;
 	last_node->next = new_node;
 	new_node->previous = last_node;
-	new_node->next = first_node;
-	first_node->previous = new_node;
+	new_node->next = *stack;
+	(*stack)->previous = new_node;
+	return (1);
 }
 
-void	create_index(t_node **stack, int length)
+static void	create_index(t_node **stack, int length)
 {
 	t_node	*min;
 	t_node	*current;
 	int		i;
 	int		index;
-	
+
 	index = 0;
 	current = (*stack)->next;
 	while (index < length)
@@ -75,66 +110,29 @@ void	create_index(t_node **stack, int length)
 	}
 }
 
-void	check_stack(t_node **stack, char A_or_B)
-{
-	t_node	*current;
-	
-	current = *stack;
-	printf("------- %c -------\n", A_or_B);
-	
-	if(current == NULL)
-	{
-		printf("--Stack is empty--\n");
-		return ;
-	}
-	while (current->next != *stack) // traverse till last node in struct, used to count the length
-	{
-		printf("nb: %i - index: %i\n", current->data, current->index);
-		current = current->next;
-	}
-	current = current->next;
-	printf("nb: %i - index: %i\n", current->data, current->index);
-	
-	printf("--end of stack--\n");
-}
-
 int	main(int ac, char *av[])
 {
 	t_stack		stacks;
 	const int	length = ac - 1;
 	int			i;
-	
+
 	stacks.stack_a = NULL;
 	stacks.stack_b = NULL;
-	if(ac < 2)
-	{
-		printf("wrong!");
-	}
+	if (ac < 2)
+		return (0);
 	i = 1;
-	while(av[i])
+	while (av[i])
 	{
-		ft_add_to_list(&stacks.stack_a, ft_create_node(ft_atoi(av[i])));
+		if (!check_if_input_is_valid(av[i])
+			|| !add_to_list(&stacks.stack_a, create_node(ft_atoi(av[i]))))
+		{
+			write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
+			return (1);//program failed
+		}
 		i++;
 	}
 	create_index(&stacks.stack_a, length);
-	sa(&stacks);
+	sort_data(&stacks, length);
 	check_stack(&stacks.stack_a, 'A');
-	pb(&stacks);
-	pb(&stacks);
-	pb(&stacks);
-	check_stack(&stacks.stack_b, 'B');
-	sb(&stacks);
-	ss(&stacks);
-	rb(&stacks);
-	rrb(&stacks);
-	check_stack(&stacks.stack_b, 'B');
-	rrr(&stacks);
-	rra(&stacks);
-	check_stack(&stacks.stack_a, 'A');
-	pa(&stacks);
-	check_stack(&stacks.stack_a, 'A');
-	rr(&stacks);
-	ra(&stacks);
-	check_stack(&stacks.stack_b, 'B');
-	return (0);	
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/22 17:54:41 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/26 15:42:34 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,18 @@
 # include "./libft/ft_printf/ft_printf.h"
 # include "./libft/libft.h"
 # include <stdlib.h>
+# include <unistd.h>
 # include <stdio.h>
+# include <stdbool.h>
+# include <limits.h>
 
 # define NOT_YET_SORTED -1
 
-typedef	enum
-{
-	STACK_A,
-	STACK_B
-}	e_stack;
+// typedef	enum A_or_B
+// {
+// 	STACK_A,
+// 	STACK_B
+// }	e_stack;
 
 typedef struct s_node
 {
@@ -51,6 +54,9 @@ void	sb(t_stack *stacks);
 void	ss(t_stack *stacks);
 void	pb(t_stack *stacks);
 void	pa(t_stack *stacks);
+void	sort_data(t_stack *stacks, int length);
+
+void	check_stack(t_node **stack, char A_or_B);
 
 #endif
 

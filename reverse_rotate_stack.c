@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/21 12:01:42 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/22 17:55:02 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/26 11:29:34 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 static void	reverse_rotate_stack(t_node **stack)
 {
-	if((*stack) == NULL || (*stack)->next == (*stack))// Nothing to swap if source is empty or 1 element
+	if ((*stack) == NULL || (*stack)->next == (*stack)) // Nothing to swap if source is empty or 1 element
 	{
 		return ;
 	}
@@ -36,7 +36,7 @@ void	rrb(t_stack *stacks)
 	ft_printf("rrb\n");
 }
 
-void rrr(t_stack *stacks)
+void	rrr(t_stack *stacks)
 {
 	reverse_rotate_stack(&stacks->stack_a);
 	reverse_rotate_stack(&stacks->stack_b);

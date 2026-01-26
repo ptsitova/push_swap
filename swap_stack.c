@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/13 14:20:33 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/22 17:55:16 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/26 11:29:46 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,14 @@ static void	swap_stack(t_node **stack)
 	t_node	*current;
 	t_node	*tmp_second;
 	t_node	*tmp_third;
-	
+
 	current = *stack;
-	if(current == NULL || current->next == current)// Nothing to swap if source is empty or 1 element
+	if (current == NULL || current->next == current) // Nothing to swap if source is empty or 1 element
 	{
 		return ;
 	}
 	tmp_second = current->next;
 	tmp_third = current->next->next;
-	
 	current->previous->next = tmp_second;//		Z -> B
 	tmp_second->previous = current->previous;// Z <- B
 	tmp_second->next = current;//				B -> A
