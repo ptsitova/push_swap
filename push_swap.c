@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 16:28:57 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/27 15:20:39 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,3 +134,5 @@ int	main(int ac, char *av[])
 	check_stack(&stacks.stack_a, 'A');
 	return (0);
 }
+
+// make tests && ./a.out 2 1 0 | ./checker_linux 2 1 0

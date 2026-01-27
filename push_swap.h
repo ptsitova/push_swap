@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 15:42:34 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/27 15:14:30 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,9 @@ void	ss(t_stack *stacks);
 void	pb(t_stack *stacks);
 void	pa(t_stack *stacks);
 void	sort_data(t_stack *stacks, int length);
+int		min_index(t_node *stack);
+int		min_index_is_close_to_head(t_node *stack, int length);
+int		stack_sorted(t_node *stack);
 
 void	check_stack(t_node **stack, char A_or_B);
 

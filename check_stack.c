@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/26 15:10:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 17:35:28 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/27 09:54:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,20 @@ void	check_stack(t_node **stack, char A_or_B)
 	}
 	printf("------- %c -------\n", A_or_B);
 	current = *stack;
-	while (current->next != *stack && current->next != current->previous) // traverse till last node in struct, used to count the length
+	if (current->next == current->previous) // prints the stack when there are only 2 elements in it
 	{
 		printf("nb: %i - index: %i\n", current->data, current->index);
 		current = current->next;
+		printf("nb: %i - index: %i\n", current->data, current->index);
 	}
-	printf("nb: %i - index: %i\n", current->data, current->index);
+	else
+	{
+		while (current->next != *stack && current->next != current->previous) // traverse till last node in struct, used to print
+		{
+			printf("nb: %i - index: %i\n", current->data, current->index);
+			current = current->next;
+		}
+		printf("nb: %i - index: %i\n", current->data, current->index);
+	}
 	printf("--end of stack--\n");
 }
