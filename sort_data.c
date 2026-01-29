@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/26 15:26:23 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/27 17:52:00 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/29 11:12:41 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	sort_up_to_3_nodes(t_stack *stacks, int length)
 //				- pa
 
 
-static void	sort_up_to_5_nodes(t_stack *stacks, int length)
+static void	sort_up_to_5_nodes(t_stack *stacks, int len)
 {
 	int	index;
 	
@@ -61,7 +61,7 @@ static void	sort_up_to_5_nodes(t_stack *stacks, int length)
 		return ;
 	while (index < 2)
 	{
-		if (min_index_is_close_to_head(stacks->stack_a, length) == true)
+		if (close_to_head(stacks, 'A', min_index(stacks->stack_a), len))
 		{
 			while (stacks->stack_a->index != index)
 				ra(stacks);
@@ -75,21 +75,56 @@ static void	sort_up_to_5_nodes(t_stack *stacks, int length)
 		}
 		index++;
 	}
-	sort_up_to_3_nodes(stacks, length - 2);
+	sort_up_to_3_nodes(stacks, len - 2);
 	pa(stacks);
 	pa(stacks);
 }
 
-static void	sort_up_to_100_nodes(t_stack *stacks, int length)
-{
-	int	index;
+// static void	sort_up_to_5_nodes(t_stack *stacks, int len)
+// {
+// 	int	index;
+// 	int	minimum_index;
 	
-	index = 0;
+// 	index = 0;
+// 	if (stack_sorted(stacks->stack_a) == true)
+// 		return ;
+// 	while (index < 2)
+// 	{
+// 		minimum_index = min_index(stacks->stack_a);
+// 		while (stacks->stack_a->index != index)
+// 		{
+// 			if (close_to_head(stacks->stack_a, minimum_index, len))
+// 				ra(stacks);
+// 			else
+// 				rra(stacks);
+// 			pb(stacks);
+// 		}
+// 		index++;
+// 	}
+// 	sort_up_to_3_nodes(stacks, len - 2);
+// 	pa(stacks);
+// 	pa(stacks);
+// }
+
+static void	sort_up_to_100_nodes(t_stack *stacks, int length_a)
+{
+	int	i;
+	int length_b;
+	
+	i = 0;
 	if (stack_sorted(stacks->stack_a) == true)
 		return ;
 	pb(stacks);
 	pb(stacks);
-	
+	length_b = 2;
+	length_a = length_a - length_b;
+	while (length_a != 3)
+	{
+		// cost_to_top(stacks, length_a, length_b);
+		// target_node();
+		// total_operations_cost();
+		length_a--;
+	}
 	
 }
 
