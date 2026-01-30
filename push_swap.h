@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 13:02:25 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 13:18:05 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 // 	STACK_B
 // }	e_stack;
 
-typedef struct s_stack t_stack;
+typedef struct s_stacks t_stacks;
 
 typedef struct s_node
 {
@@ -38,29 +38,36 @@ typedef struct s_node
 	struct s_node	*target_node;
 	int				cost_to_top;
 	int				move_up;
-	void			(*f)(t_stack *stacks);
+	void			(*f)(t_stacks *stacks);
 	struct s_node	*previous; // pointer of the current node to the previous node
 	struct s_node	*next; // pointer of the current node to the next node
 }					t_node;
 
 typedef struct s_stack
 {
-	t_node	*stack_a;
-	t_node	*stack_b;
-}			t_stack;
+	t_node	*head;
+	int		length;
+	char	which;
+}				t_stack;
 
-void	ra(t_stack *stacks);
-void	rb(t_stack *stacks);
-void	rr(t_stack *stacks);
-void	rra(t_stack *stacks);
-void	rrb(t_stack *stacks);
-void	rrr(t_stack *stacks);
-void	sa(t_stack *stacks);
-void	sb(t_stack *stacks);
-void	ss(t_stack *stacks);
-void	pb(t_stack *stacks);
-void	pa(t_stack *stacks);
-void	sort_data(t_stack *stacks, int length);
+typedef struct s_stacks
+{
+	t_stack *a;
+	t_stack *b;
+}				t_stacks;
+
+void	ra(t_stacks *stacks);
+void	rb(t_stacks *stacks);
+void	rr(t_stacks *stacks);
+void	rra(t_stacks *stacks);
+void	rrb(t_stacks *stacks);
+void	rrr(t_stacks *stacks);
+void	sa(t_stacks *stacks);
+void	sb(t_stacks *stacks);
+void	ss(t_stacks *stacks);
+void	pb(t_stacks *stacks);
+void	pa(t_stacks *stacks);
+void	sort_data(t_stacks *stacks, int length);
 int		min_index(t_node *stack);
 void	*close_to_head(t_node *stack, int target_index, int length);
 int		stack_sorted(t_node *stack);

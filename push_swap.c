@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/27 15:20:39 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 13:09:16 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,28 +110,30 @@ static void	create_index(t_node **stack, int length)
 
 int	main(int ac, char *av[])
 {
-	t_stack		stacks;
+	t_stacks		stacks;
 	const int	length = ac - 1;
 	int			i;
 
-	stacks.stack_a = NULL;
-	stacks.stack_b = NULL;
+	stacks.a = malloc(sizeof(stacks.a));
+	stacks.a->head = NULL;
+	stacks.b = malloc(sizeof(stacks.b));
+	stacks.b->head = NULL;
 	if (ac < 2)
 		return (0);
 	i = 1;
 	while (av[i])
 	{
 		if (input_is_valid(av[i]) == false
-			|| add_to_list(&stacks.stack_a, create_node(ft_atoi(av[i]))) == false)
+			|| add_to_list(&stacks.a->head, create_node(ft_atoi(av[i]))) == false)
 		{
 			write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
 			return (1);//program failed
 		}
 		i++;
 	}
-	create_index(&stacks.stack_a, length);
+	create_index(&stacks.a->head, length);
 	sort_data(&stacks, length);
-	check_stack(&stacks.stack_a, 'A');
+	check_stack(&stacks.a->head, 'A');
 	return (0);
 }
 

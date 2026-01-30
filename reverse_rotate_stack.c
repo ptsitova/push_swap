@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/21 12:01:42 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 11:29:34 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 12:44:35 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,21 +24,21 @@ static void	reverse_rotate_stack(t_node **stack)
 	*stack = (*stack)->previous;
 }
 
-void	rra(t_stack *stacks)
+void	rra(t_stacks *stacks)
 {
-	reverse_rotate_stack(&stacks->stack_a);
+	reverse_rotate_stack(&stacks->a->head);
 	ft_printf("rra\n");
 }
 
-void	rrb(t_stack *stacks)
+void	rrb(t_stacks *stacks)
 {
-	reverse_rotate_stack(&stacks->stack_b);
+	reverse_rotate_stack(&stacks->b->head);
 	ft_printf("rrb\n");
 }
 
-void	rrr(t_stack *stacks)
+void	rrr(t_stacks *stacks)
 {
-	reverse_rotate_stack(&stacks->stack_a);
-	reverse_rotate_stack(&stacks->stack_b);
+	reverse_rotate_stack(&stacks->a->head);
+	reverse_rotate_stack(&stacks->b->head);
 	ft_printf("rrr\n");
 }

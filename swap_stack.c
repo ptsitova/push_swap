@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/13 14:20:33 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 11:29:46 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 12:44:59 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,21 @@ static void	swap_stack(t_node **stack)
 	*stack = tmp_second;
 }
 
-void	sa(t_stack *stacks)
+void	sa(t_stacks *stacks)
 {
-	swap_stack(&stacks->stack_a);
+	swap_stack(&stacks->a->head);
 	ft_printf("sa\n");
 }
 
-void	sb(t_stack *stacks)
+void	sb(t_stacks *stacks)
 {
-	swap_stack(&stacks->stack_b);
+	swap_stack(&stacks->b->head);
 	ft_printf("sb\n");
 }
 
-void	ss(t_stack *stacks)
+void	ss(t_stacks *stacks)
 {
-	swap_stack(&stacks->stack_a);
-	swap_stack(&stacks->stack_b);
+	swap_stack(&stacks->a->head);
+	swap_stack(&stacks->b->head);
 	ft_printf("ss\n");
 }

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/20 10:24:20 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/26 11:29:19 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 12:45:23 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,22 +51,22 @@ static void	push_node(t_node **src, t_node **dst)
 	*dst = node_to_push;
 }
 
-void	pb(t_stack *stacks)
+void	pb(t_stacks *stacks)
 {
-	if (stacks->stack_a == NULL) // Nothing to push if source is empty
+	if (stacks->a->head == NULL) // Nothing to push if source is empty
 	{
 		return ;
 	}
-	push_node(&stacks->stack_a, &stacks->stack_b);
+	push_node(&stacks->a->head, &stacks->b->head);
 	ft_printf("pb\n");
 }
 
-void	pa(t_stack *stacks)
+void	pa(t_stacks *stacks)
 {
-	if (stacks->stack_b == NULL) // Nothing to push if source is empty
+	if (stacks->b->head == NULL) // Nothing to push if source is empty
 	{
 		return ;
 	}
-	push_node(&stacks->stack_b, &stacks->stack_a);
+	push_node(&stacks->b->head, &stacks->a->head);
 	ft_printf("pa\n");
 }
