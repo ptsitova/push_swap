@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/26 15:26:23 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/29 11:12:41 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 13:02:45 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,39 +41,50 @@ static void	sort_up_to_3_nodes(t_stack *stacks, int length)
 	}
 }
 
-// 4 1 3 2 5
-// 1 3 2 5 4 	- ra
-// 3 2 5 4		- pb
-// 2 5 4 3		- ra
-// 5 4 3		- pb
-//				-
-//				-
-//				- pa
-//				- pa
-
+// static void	sort_up_to_5_nodes(t_stack *stacks, int len)
+// {
+// 	int	index;
+	
+// 	index = 0;
+// 	if (stack_sorted(stacks->stack_a) == true)
+// 		return ;
+// 	while (index < 2)
+// 	{
+// 		if (close_to_head(stacks->stack_a, min_index(stacks->stack_a), len))
+// 		{
+// 			while (stacks->stack_a->index != index)
+// 				ra(stacks);
+// 			pb(stacks);
+// 		}
+// 		else
+// 		{
+// 			while (stacks->stack_a->index != index)
+// 				rra(stacks);
+// 			pb(stacks);
+// 		}
+// 		index++;
+// 	}
+// 	sort_up_to_3_nodes(stacks, len - 2);
+// 	pa(stacks);
+// 	pa(stacks);
+// }
 
 static void	sort_up_to_5_nodes(t_stack *stacks, int len)
 {
 	int	index;
+	void (*rotate)();
 	
 	index = 0;
 	if (stack_sorted(stacks->stack_a) == true)
 		return ;
 	while (index < 2)
 	{
-		if (close_to_head(stacks, 'A', min_index(stacks->stack_a), len))
-		{
-			while (stacks->stack_a->index != index)
-				ra(stacks);
-			pb(stacks);
-		}
-		else
-		{
-			while (stacks->stack_a->index != index)
-				rra(stacks);
-			pb(stacks);
-		}
+		rotate = close_to_head(stacks->stack_a, min_index(stacks->stack_a), len);
+		while (stacks->stack_a->index != index)
+			rotate(stacks);
+		pb(stacks);
 		index++;
+		len--;
 	}
 	sort_up_to_3_nodes(stacks, len - 2);
 	pa(stacks);
@@ -93,7 +104,7 @@ static void	sort_up_to_5_nodes(t_stack *stacks, int len)
 // 		minimum_index = min_index(stacks->stack_a);
 // 		while (stacks->stack_a->index != index)
 // 		{
-// 			if (close_to_head(stacks->stack_a, minimum_index, len))
+// 			if (close_to_head(stacks, 'A', minimum_index, len))
 // 				ra(stacks);
 // 			else
 // 				rra(stacks);

@@ -6,12 +6,16 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/12/29 17:08:50 by ptsitova      #+#    #+#                  #
-#    Updated: 2026/01/27 15:15:31 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/01/30 12:53:35 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
+
+# REMOVE BEFORE HANDING IN:
+CFLAGS = -Wall -Werror -Wextra -g
+
 RM = rm -f
 NAME = libft_push_swap.a
 LIBFTPRINTF = libft/ft_printf/libftprintf.a
