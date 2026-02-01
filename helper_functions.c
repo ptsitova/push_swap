@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/27 14:47:02 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 12:35:40 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/01 22:32:45 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,26 +46,6 @@ int	min_index(t_node *stack)
 	return (min->index);
 }
 
-// int	close_to_head(t_node *stack, int target_index, int length)
-// {
-// 	t_node	*current;
-// 	t_node	*head;
-// 	int		i;
-	
-// 	current = stack;
-// 	i = 0;
-// 	while (current->next != head)
-// 	{
-// 		if (current->index == target_index && i <= length / 2)
-// 			return (true);
-// 		if (current->index == target_index && i > length / 2)
-// 			return (false);
-// 		i++;
-// 		current = current->next;
-// 	}
-// 	return (false); // if the min index is the last node, because my loop stopps at the last node
-// }
-
 void	*close_to_head(t_node *stack, int target_index, int length)
 {
 	t_node	*current;
@@ -75,48 +55,38 @@ void	*close_to_head(t_node *stack, int target_index, int length)
 	i = 0;
 	while (current->next != stack)
 	{
-		if (current->index == target_index && i <= length / 2) {
-			current->f = ra;
+		if (current->index == target_index && i <= length / 2)
 			return (ra);
-		}
-		if (current->index == target_index && i > length / 2) {
-			current->f = rra;
+		if (current->index == target_index && i > length / 2)
 			return (rra);
-		}
 		i++;
 		current = current->next;
 	}
 	return (NULL);
 }	
 
-// void	cost_to_top(t_node *stack, int length)
-// {
-// 	int	i;
-// 	t_node	*current;
+void	cost_to_top(t_stack *stack)
+{
+	t_node	*current;
+	int		i;
 
-// 	current = stack;
-// 	i = 0;
-// 	if (close_to_head(head, node->index, length) == true)
-// 	{
-// 		current->move_up = true;
-// 		while (current->previous != head)
-// 		{
-// 			current = current->previous;
-// 			i++;
-// 		}
-// 	}
-// 	else
-// 	{
-// 		current->move_up = false;
-// 		while (current->next != head)
-// 		{
-// 			current = current->next;
-// 			i++;
-// 		}
-// 	}
-// 	i++;
-// 	node->cost_to_top = i;
-// }
+	current = stack->head;
+	i = 0;
+	while (i <= stack->length / 2) // walk till the half of the stack and remember cost to top value. In the first half it equals to index
+	{
+		current->cost_to_top = i;
+		current->rotate_function = ra;
+		current = current->next;
+		i++;
+	}
+	while (i > 0)
+	{
+		current->cost_to_top = i;
+		current->rotate_function = rra;
+		current = current->next;
+		i--;
+	}
+}
 
 // A: 2 5 3 6
 // B: 1 4

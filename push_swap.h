@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 13:18:05 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 17:24:28 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ typedef struct s_node
 	int				index;
 	struct s_node	*target_node;
 	int				cost_to_top;
-	int				move_up;
-	void			(*f)(t_stacks *stacks);
+	void			(*rotate_function)(t_stacks *stacks);
 	struct s_node	*previous; // pointer of the current node to the previous node
 	struct s_node	*next; // pointer of the current node to the next node
 }					t_node;
@@ -47,7 +46,7 @@ typedef struct s_stack
 {
 	t_node	*head;
 	int		length;
-	char	which;
+	char	name;
 }				t_stack;
 
 typedef struct s_stacks
@@ -71,8 +70,9 @@ void	sort_data(t_stacks *stacks, int length);
 int		min_index(t_node *stack);
 void	*close_to_head(t_node *stack, int target_index, int length);
 int		stack_sorted(t_node *stack);
+void	cost_to_top(t_stack *stack);
 
-void	check_stack(t_node **stack, char A_or_B);
+void	check_stack(t_stack *stack);
 
 #endif
 

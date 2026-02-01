@@ -6,11 +6,35 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 13:09:16 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/01/30 16:36:52 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	initialize_structs(t_stacks *stacks)
+{
+	stacks->a = malloc(sizeof(stacks->a));
+	if (stacks->a == NULL)
+	{
+		write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
+		return (false);
+	}
+	stacks->a->head = NULL;
+	stacks->a->length = 0;
+	stacks->a->name = 'A';
+	stacks->b = malloc(sizeof(stacks->b));
+	if (stacks->b == NULL)
+	{
+		free(stacks->a);
+		write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
+		return (false);
+	}
+	stacks->b->head = NULL;
+	stacks->b->length = 0;
+	stacks->b->name = 'B';
+	return (true);
+}
 
 static int	input_is_valid(char *input)
 {
@@ -52,20 +76,20 @@ static t_node	*create_node(int input)
 	return (node);
 }
 
-static int	add_to_list(t_node **stack, t_node *new_node)
+static int	add_to_list(t_stack *stack, t_node *new_node)
 {
 	t_node	*first_node;
 	t_node	*last_node;
 
-	first_node = *stack;
+	first_node = stack->head;
 	if (first_node == NULL) // create a 1-node circle.
 	{
-		*stack = new_node;
-		(*stack)->next = new_node;
-		(*stack)->previous = new_node;
+		stack->head = new_node;
+		stack->head->next = new_node;
+		stack->head->previous = new_node;
 		return (true);
 	}
-	while (first_node->next != *stack) // traverse till last node in struct, used to count the length
+	while (first_node->next != stack->head) // traverse till last node in struct, used to count the length
 	{
 		if (first_node->data == new_node->data) //check for duplicates
 			return (false);
@@ -76,12 +100,12 @@ static int	add_to_list(t_node **stack, t_node *new_node)
 	last_node = first_node;
 	last_node->next = new_node;
 	new_node->previous = last_node;
-	new_node->next = *stack;
-	(*stack)->previous = new_node;
+	new_node->next = stack->head;
+	stack->head->previous = new_node;
 	return (true);
 }
 
-static void	create_index(t_node **stack, int length)
+static void	create_index(t_stack *stack)
 {
 	t_node	*min;
 	t_node	*current;
@@ -89,14 +113,14 @@ static void	create_index(t_node **stack, int length)
 	int		index;
 
 	index = 0;
-	current = (*stack)->next;
-	while (index < length)
+	current = stack->head->next;
+	while (index < stack->length)
 	{
 		i = 0;
 		min = current->previous;
 		while (min->index != -1)
 			min = min->next;
-		while (i < length)
+		while (i < stack->length)
 		{
 			if (current->index == -1 && current->data < min->data)
 				min = current;
@@ -108,32 +132,29 @@ static void	create_index(t_node **stack, int length)
 	}
 }
 
+
 int	main(int ac, char *av[])
 {
-	t_stacks		stacks;
-	const int	length = ac - 1;
 	int			i;
+	t_stacks	stacks;
 
-	stacks.a = malloc(sizeof(stacks.a));
-	stacks.a->head = NULL;
-	stacks.b = malloc(sizeof(stacks.b));
-	stacks.b->head = NULL;
-	if (ac < 2)
-		return (0);
+	if (ac < 2 || initialize_structs(&stacks) == false)
+		return (1);
 	i = 1;
 	while (av[i])
 	{
 		if (input_is_valid(av[i]) == false
-			|| add_to_list(&stacks.a->head, create_node(ft_atoi(av[i]))) == false)
+			|| add_to_list(stacks.a, create_node(ft_atoi(av[i]))) == false)
 		{
 			write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
 			return (1);//program failed
 		}
 		i++;
 	}
-	create_index(&stacks.a->head, length);
-	sort_data(&stacks, length);
-	check_stack(&stacks.a->head, 'A');
+	stacks.a->length = ac - 1;
+	create_index(stacks.a);
+	sort_data(&stacks, stacks.a->length);
+	check_stack(stacks.a);
 	return (0);
 }
 
