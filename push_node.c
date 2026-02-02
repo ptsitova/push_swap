@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/20 10:24:20 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 12:45:23 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/02 10:40:29 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ void	pb(t_stacks *stacks)
 		return ;
 	}
 	push_node(&stacks->a->head, &stacks->b->head);
+	stacks->a->length--;
+	stacks->b->length++;
 	ft_printf("pb\n");
 }
 
@@ -68,5 +70,7 @@ void	pa(t_stacks *stacks)
 		return ;
 	}
 	push_node(&stacks->b->head, &stacks->a->head);
+	stacks->b->length--;
+	stacks->a->length++;
 	ft_printf("pa\n");
 }

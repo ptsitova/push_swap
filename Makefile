@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/12/29 17:08:50 by ptsitova      #+#    #+#                  #
-#    Updated: 2026/01/30 12:53:35 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/02/02 14:14:53 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,8 @@ SRC = push_swap.c \
 	push_node.c \
 	rotate_stack.c \
 	reverse_rotate_stack.c \
-	check_stack.c
+	check_stack.c \
+	helper_b.c
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)
 

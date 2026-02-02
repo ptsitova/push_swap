@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/26 15:26:23 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/01 22:32:45 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/02 16:11:45 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,20 +65,31 @@ static void	sort_up_to_5_nodes(t_stacks *stacks, int len)
 
 static void	sort_up_to_100_nodes(t_stacks *stacks)
 {
+	int	length_a;
+	int length_b;
+
 	if (stack_sorted(stacks->a->head) == true)
 		return ;
 	pb(stacks);
 	pb(stacks);
-	stacks->b->length = 2;
-	stacks->a->length = stacks->a->length - stacks->b->length;
-	while (stacks->a->length != 3)
+	length_a = stacks->a->length;
+	while (length_a != 3)
 	{
-		cost_to_top(stacks->a);
-		cost_to_top(stacks->b);
-		target_node();
-		// total_operations_cost();
-		stacks->a->length--;
+		target_node(stacks);
+		cost_to_top_b(stacks->b);
+		cost_to_top_a(stacks->a);
+		check_and_push(stacks);
+		length_a--;
 	}
+	sort_up_to_3_nodes(stacks, stacks->a->length);
+	length_b = stacks->b->length;
+	while (length_b-- > 0)
+	{
+		target_node_for_b(stacks);
+		cost_to_top_back(stacks->a);
+		push_back_to_a(stacks);
+	}
+	last_rotate(stacks);
 }
 
 void	sort_data(t_stacks *stacks, int length_a)
@@ -98,12 +109,17 @@ void	sort_data(t_stacks *stacks, int length_a)
 		sort_up_to_100_nodes(stacks);
 		return ;
 	}
-	if (length_a > 100 && length_a <= 500)
-	{
-		// sort_up_to_500_nodes(stacks);
-		return ;
-	}
 }
 
-// 4 5 3 2 1
-// 3 5 4 1 2
+
+// target_node(stacks);
+	// cost_to_top(stacks->b);
+	// cost_to_top(stacks->a);
+	// total_operations_cost(stacks);
+	// t_node *current = stacks->a->head;
+	// while (current->next != stacks->a->head)
+	// {
+	// 	printf("data: %i, index: %i, costTT: %i, target: %i\n", current->data, current->index, current->cost_to_top, current->target_node->data);
+	// 	current = current->next;
+	// }
+	// printf("data: %i, index: %i, costTT: %i, target: %i\n", current->data, current->index, current->cost_to_top, current->target_node->data);

@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 17:24:28 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/02 16:13:08 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,6 @@
 
 # define NOT_YET_SORTED -1
 
-// typedef	enum A_or_B
-// {
-// 	STACK_A,
-// 	STACK_B
-// }	e_stack;
-
 typedef struct s_stacks t_stacks;
 
 typedef struct s_node
@@ -37,6 +31,7 @@ typedef struct s_node
 	int				index;
 	struct s_node	*target_node;
 	int				cost_to_top;
+	int				cost_to_push;
 	void			(*rotate_function)(t_stacks *stacks);
 	struct s_node	*previous; // pointer of the current node to the previous node
 	struct s_node	*next; // pointer of the current node to the next node
@@ -70,8 +65,16 @@ void	sort_data(t_stacks *stacks, int length);
 int		min_index(t_node *stack);
 void	*close_to_head(t_node *stack, int target_index, int length);
 int		stack_sorted(t_node *stack);
-void	cost_to_top(t_stack *stack);
+void	cost_to_top_a(t_stack *stack);
+void	cost_to_top_b(t_stack *stack);
+void	target_node(t_stacks *stacks);
+// void	total_operations_cost(t_stack *stack);
+void	check_and_push(t_stacks *stacks);
 
+void	target_node_for_b(t_stacks *stacks);
+void	push_back_to_a(t_stacks *stacks);
+void	cost_to_top_back(t_stack *stack);
+void	last_rotate(t_stacks *stacks);
 void	check_stack(t_stack *stack);
 
 #endif
