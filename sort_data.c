@@ -75,7 +75,7 @@ static void	sort_up_to_100_nodes(t_stacks *stacks)
 	length_a = stacks->a->length;
 	while (length_a != 3)
 	{
-		target_node(stacks);
+		target_node(stacks->a->length, stacks->a->head, stacks->b);
 		cost_to_top_b(stacks->b);
 		cost_to_top_a(stacks->a);
 		check_and_push(stacks);

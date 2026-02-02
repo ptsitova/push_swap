@@ -123,38 +123,68 @@ void	cost_to_top_b(t_stack *stack)
 	}
 }
 
-void	target_node(t_stacks *stacks)
+static t_node        *find_target(t_node *a, t_stack *stack_b)
 {
-	t_node	*a;
-	t_node	*b;
-	int		target_index;
-	t_node	*min;
-	int		i;
-	
-	i = 0;
-	a = stacks->a->head;
-	while (i++ < stacks->a->length)
+	t_node  *b;
+	t_node  *max;
+	t_node  *closest;
+
+	b = stack_b->head;
+	max = b;
+	closest = NULL;
+	while (1)
 	{
-		target_index = a->index;
-		while (target_index >= 0)
+		if (b->index > max->index)
+			max = b;
+		if (b->index < a->index && (closest == NULL || b->index > closest->index))
+			closest = b;
+		b = b->next;
+		if (b == stack_b->head)
+			break ;
+	}
+	if (closest != NULL)
+		return (closest);
+	return (max);
+}
+
+// code split option (including function above)
+void  target_node(int source_length, t_node *a, t_stack *stack_b)
+{
+	while (source_length--)
+	{
+		a->target_node = find_target(a, stack_b);
+		a = a->next;
+	}
+}
+
+
+
+// 25 lines option:
+void	target_node(int source_length, t_node *a, t_stack *stack_b)
+{
+	t_node  *b;
+	t_node  *max;
+	t_node  *closest;
+
+	while (source_length--)
+	{
+		b = stack_b->head;
+		max = b;
+		closest = NULL;
+		while (1)
 		{
-			b = stacks->b->head;
-			min = b;
-			while (b->index != target_index && b->next != stacks->b->head)
-			{
-				if (min->index > b->next->index)
-					min = b->next;
-				b = b->next;
-			}
-			if (b->index == target_index)
-			{
-				a->target_node = b;
+			if (b->index > max->index)
+				max = b;
+			if (b->index < a->index && (closest == NULL || b->index > closest->index))
+				closest = b;
+			b = b->next;
+			if (b == stack_b->head)
 				break ;
-			}
-			else
-				a->target_node = min;
-			target_index--;
 		}
+		if (closest != NULL)
+			a->target_node = closest;
+		else
+			a->target_node = max;
 		a = a->next;
 	}
 }

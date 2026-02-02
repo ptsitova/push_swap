@@ -67,7 +67,7 @@ void	*close_to_head(t_node *stack, int target_index, int length);
 int		stack_sorted(t_node *stack);
 void	cost_to_top_a(t_stack *stack);
 void	cost_to_top_b(t_stack *stack);
-void	target_node(t_stacks *stacks);
+void	target_node(int source_length, t_node *a, t_stack *stack_b);
 // void	total_operations_cost(t_stack *stack);
 void	check_and_push(t_stacks *stacks);
 
