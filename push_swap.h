@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/02 16:13:08 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/03 14:41:13 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,20 +61,18 @@ void	sb(t_stacks *stacks);
 void	ss(t_stacks *stacks);
 void	pb(t_stacks *stacks);
 void	pa(t_stacks *stacks);
-void	sort_data(t_stacks *stacks, int length);
-int		min_index(t_node *stack);
-void	*close_to_head(t_node *stack, int target_index, int length);
+void	assign_index_to_node(t_stack *stack);
 int		stack_sorted(t_node *stack);
-void	cost_to_top_a(t_stack *stack);
-void	cost_to_top_b(t_stack *stack);
-void	target_node(t_stacks *stacks);
-// void	total_operations_cost(t_stack *stack);
-void	check_and_push(t_stacks *stacks);
-
-void	target_node_for_b(t_stacks *stacks);
-void	push_back_to_a(t_stacks *stacks);
-void	cost_to_top_back(t_stack *stack);
+void	sort_data(t_stacks *stacks, int length);
+int		min_index(t_stack *stack);
+void	*close_to_head(t_node *stack, int target_index, int length);
+void	target_node(int src_length, t_node *src, t_stack *dest);
+void	cost_to_top(t_stack *stack, void (*rotate_f)(t_stacks *),
+		void (*reverse_rotate_f)(t_stacks *));
+void	total_operations_cost(t_stack *stack, int stack_length);
+void	check_and_push(int src_len, t_stack *src, t_stacks *stacks);
 void	last_rotate(t_stacks *stacks);
+
 void	check_stack(t_stack *stack);
 
 #endif

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        ::::::::            */
-/*   swap_stack.c                                       :+:    :+:            */
+/*   op_swap_nodes.c                                    :+:    :+:            */
 /*                                                     +:+                    */
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/13 14:20:33 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 12:44:59 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/03 12:22:08 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 // Z <-> A <-> B <-> C
 // Z <-> B  -> A <-> C
 
-static void	swap_stack(t_node **stack)
+static void	swap_nodes(t_node **stack)
 {
 	t_node	*current;
 	t_node	*tmp_second;
@@ -39,19 +39,19 @@ static void	swap_stack(t_node **stack)
 
 void	sa(t_stacks *stacks)
 {
-	swap_stack(&stacks->a->head);
+	swap_nodes(&stacks->a->head);
 	ft_printf("sa\n");
 }
 
 void	sb(t_stacks *stacks)
 {
-	swap_stack(&stacks->b->head);
+	swap_nodes(&stacks->b->head);
 	ft_printf("sb\n");
 }
 
 void	ss(t_stacks *stacks)
 {
-	swap_stack(&stacks->a->head);
-	swap_stack(&stacks->b->head);
+	swap_nodes(&stacks->a->head);
+	swap_nodes(&stacks->b->head);
 	ft_printf("ss\n");
 }

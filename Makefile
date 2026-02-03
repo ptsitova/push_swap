@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/12/29 17:08:50 by ptsitova      #+#    #+#                  #
-#    Updated: 2026/02/02 14:14:53 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/02/03 15:34:37 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,12 +23,13 @@ LIBS = -I. -lft_push_swap -L.
 SRC = push_swap.c \
 	sort_data.c \
 	helper_functions.c \
-	swap_stack.c \
-	push_node.c \
-	rotate_stack.c \
-	reverse_rotate_stack.c \
-	check_stack.c \
-	helper_b.c
+	target_node.c \
+	cost_to_push.c \
+	op_push_node.c \
+	op_reverse_rotate_stack.c \
+	op_rotate_stack.c \
+	op_swap_nodes.c \
+	check_stack.c
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)
 
@@ -70,6 +71,9 @@ re: fclean
 TEST_FILES = push_swap.c
 
 tests: $(NAME)
-	$(CC) $(CFLAGS) $(TEST_FILES) $(LIBS)
+	$(CC) $(CFLAGS) $(TEST_FILES) $(LIBS) -o push_swap
 
 .PHONY: clean fclean re all
+
+# rewrite makefile so it won't create a push_swap library, but will compile all the 
+# files with libft library and call the executable push_swap (-o flag)

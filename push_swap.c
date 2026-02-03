@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/01/30 16:36:52 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/03 13:17:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	initialize_structs(t_stacks *stacks)
 	stacks->a = malloc(sizeof(stacks->a));
 	if (stacks->a == NULL)
 	{
-		write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
+		write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
 		return (false);
 	}
 	stacks->a->head = NULL;
@@ -27,7 +27,7 @@ static int	initialize_structs(t_stacks *stacks)
 	if (stacks->b == NULL)
 	{
 		free(stacks->a);
-		write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
+		write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
 		return (false);
 	}
 	stacks->b->head = NULL;
@@ -105,34 +105,6 @@ static int	add_to_list(t_stack *stack, t_node *new_node)
 	return (true);
 }
 
-static void	create_index(t_stack *stack)
-{
-	t_node	*min;
-	t_node	*current;
-	int		i;
-	int		index;
-
-	index = 0;
-	current = stack->head->next;
-	while (index < stack->length)
-	{
-		i = 0;
-		min = current->previous;
-		while (min->index != -1)
-			min = min->next;
-		while (i < stack->length)
-		{
-			if (current->index == -1 && current->data < min->data)
-				min = current;
-			current = current->next;
-			i++;
-		}
-		min->index = index;
-		index++;
-	}
-}
-
-
 int	main(int ac, char *av[])
 {
 	int			i;
@@ -146,15 +118,15 @@ int	main(int ac, char *av[])
 		if (input_is_valid(av[i]) == false
 			|| add_to_list(stacks.a, create_node(ft_atoi(av[i]))) == false)
 		{
-			write(2, "Error\n", 6);//Error messages must be written to standard error (stderr)
-			return (1);//program failed
+			write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
+			return (1); //program failed
 		}
 		i++;
 	}
 	stacks.a->length = ac - 1;
-	create_index(stacks.a);
+	assign_index_to_node(stacks.a);
 	sort_data(&stacks, stacks.a->length);
-	check_stack(stacks.a);
+	// check_stack(stacks.a);
 	return (0);
 }
 
