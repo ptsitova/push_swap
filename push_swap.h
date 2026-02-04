@@ -51,6 +51,14 @@ typedef struct s_stacks
 	t_stack *b;
 }				t_stacks;
 
+// REMOVE BEFORE HANDING IN:
+//
+void		check_stack(t_stack *stack);
+#define BREAK_ALLOC_AT 8
+void *fail_alloc(size_t s);
+//
+// REMOVE BEFORE HANDING IN
+
 void		ra(t_stacks *stacks);
 void		rb(t_stacks *stacks);
 void		rr(t_stacks *stacks);

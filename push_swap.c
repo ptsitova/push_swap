@@ -14,7 +14,7 @@
 
 static int	initialize_structs(t_stacks *stacks)
 {
-	stacks->a = malloc(sizeof(*(stacks->a)));
+	stacks->a = fail_alloc(sizeof(*(stacks->a)));
 	if (stacks->a == NULL)
 	{
 		write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
@@ -23,7 +23,7 @@ static int	initialize_structs(t_stacks *stacks)
 	stacks->a->head = NULL;
 	stacks->a->length = 0;
 	stacks->a->name = 'A';
-	stacks->b = malloc(sizeof(*(stacks->b)));
+	stacks->b = fail_alloc(sizeof(*(stacks->b)));
 	if (stacks->b == NULL)
 	{
 		free(stacks->a);
@@ -64,7 +64,7 @@ static t_node	*create_node(int input)
 {
 	t_node	*node;
 
-	node = malloc(sizeof(*node));
+	node = fail_alloc(sizeof(*node));
 	if (node == NULL)
 	{
 		return (NULL);

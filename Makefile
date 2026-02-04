@@ -26,7 +26,11 @@ SRC = push_swap.c \
 	op_reverse_rotate_stack.c \
 	op_rotate_stack.c \
 	op_swap_nodes.c \
-	check_stack.c
+	check_stack.c \
+	smalloc.c
+
+
+
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)
 
