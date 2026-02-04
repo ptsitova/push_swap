@@ -137,7 +137,6 @@ int	main(int ac, char *av[])
 		}
 		i++;
 	}
-	stacks.a->length = ac - 1;
 	assign_index_to_node(stacks.a);
 	sort_data(&stacks, stacks.a->length);
 	free_memory(&stacks);
