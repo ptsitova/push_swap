@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/04 17:24:57 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 22:16:53 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@
 # include <limits.h>
 
 # define NOT_YET_SORTED -1
+# define ERROR_MSG "Error\n"
+# define ERROR_LEN sizeof(ERROR_MSG) - 1
 
 typedef struct s_stacks	t_stacks;
 typedef void			(*t_rotate)(t_stacks *stacks);

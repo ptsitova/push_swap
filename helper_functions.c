@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/27 14:47:02 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/04 17:17:09 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 22:14:56 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,11 @@ void	assign_index_to_node(t_stack *stack)
 	{
 		i = 0;
 		min = current->previous;
-		while (min->index != -1)
+		while (min->index != NOT_YET_SORTED)
 			min = min->next;
 		while (i < stack->length)
 		{
-			if (current->index == -1 && current->data < min->data)
+			if (current->index == NOT_YET_SORTED && current->data < min->data)
 				min = current;
 			current = current->next;
 			i++;
