@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/26 15:26:23 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/03 15:27:19 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 17:35:19 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,29 +57,29 @@ static void	sort_up_to_3_nodes(t_stacks *stacks, int length)
 	}
 }
 
-static void	sort_up_to_5_nodes(t_stacks *stacks, int len)
-{
-	int		index;
-	void	(*rotate)(t_stacks *stacks);
+// static void	sort_up_to_5_nodes(t_stacks *stacks, int len)
+// {
+// 	int		index;
+// 	void	(*rotate)(t_stacks *stacks);
 	
-	index = 0;
-	if (stack_sorted(stacks->a->head) == true)
-		return ;
-	while (index < 2)
-	{
-		rotate = close_to_head(stacks->a->head, min_index(stacks->a), len);
-		while (stacks->a->head->index != index)
-			rotate(stacks);
-		pb(stacks);
-		index++;
-		len--;
-	}
-	sort_up_to_3_nodes(stacks, len);
-	pa(stacks);
-	pa(stacks);
-}
+// 	index = 0;
+// 	if (stack_sorted(stacks->a->head) == true)
+// 		return ;
+// 	while (index < 2)
+// 	{
+// 		rotate = close_to_head(stacks->a->head, min_index(stacks->a), len);
+// 		while (stacks->a->head->index != index)
+// 			rotate(stacks);
+// 		pb(stacks);
+// 		index++;
+// 		len--;
+// 	}
+// 	sort_up_to_3_nodes(stacks, len);
+// 	pa(stacks);
+// 	pa(stacks);
+// }
 
-static void	sort_up_to_100_nodes(t_stacks *stacks)
+static void	sort_n_nodes(t_stacks *stacks)
 {
 	int	length_a;
 	int length_b;
@@ -89,14 +89,13 @@ static void	sort_up_to_100_nodes(t_stacks *stacks)
 	pb(stacks);
 	pb(stacks);
 	length_a = stacks->a->length;
-	while (length_a != 3)
+	while (length_a-- != 3)
 	{
 		target_node(stacks->a->length, stacks->a->head, stacks->b);
 		cost_to_top(stacks->b, rb, rrb);
 		cost_to_top(stacks->a, ra, rra);
 		total_operations_cost(stacks->a, stacks->a->length);
-		check_and_push(stacks->a->length, stacks->a, stacks);
-		length_a--;
+		rotate_and_push(stacks->a->length, stacks->a, stacks);
 	}
 	sort_up_to_3_nodes(stacks, stacks->a->length);
 	length_b = stacks->b->length;
@@ -104,7 +103,7 @@ static void	sort_up_to_100_nodes(t_stacks *stacks)
 	{
 		target_node(stacks->b->length, stacks->b->head, stacks->a);
 		cost_to_top(stacks->a, ra, rra);
-		check_and_push(stacks->b->length, stacks->b, stacks);
+		rotate_and_push(stacks->b->length, stacks->b, stacks);
 	}
 	last_rotate(stacks);
 }
@@ -116,19 +115,14 @@ void	sort_data(t_stacks *stacks, int length_a)
 		sort_up_to_3_nodes(stacks, length_a);
 		return ;
 	}
-	if (length_a > 3 && length_a <= 5)
+	// if (length_a > 3 && length_a <= 5)
+	// {
+	// 	sort_up_to_5_nodes(stacks, length_a);
+	// 	return ;
+	// }
+	if (length_a > 5)
 	{
-		sort_up_to_5_nodes(stacks, length_a);
-		return ;
-	}
-	if (length_a > 5 && length_a <= 100)
-	{
-		sort_up_to_100_nodes(stacks);
-		return ;
-	}
-	if (length_a > 100)
-	{
-		sort_up_to_100_nodes(stacks);
+		sort_n_nodes(stacks);
 		return ;
 	}
 }

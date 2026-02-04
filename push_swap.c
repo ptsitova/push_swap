@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:51:08 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/03 13:17:57 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 16:49:14 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	initialize_structs(t_stacks *stacks)
 {
-	stacks->a = malloc(sizeof(stacks->a));
+	stacks->a = malloc(sizeof(*(stacks->a)));
 	if (stacks->a == NULL)
 	{
 		write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
@@ -23,7 +23,7 @@ static int	initialize_structs(t_stacks *stacks)
 	stacks->a->head = NULL;
 	stacks->a->length = 0;
 	stacks->a->name = 'A';
-	stacks->b = malloc(sizeof(stacks->b));
+	stacks->b = malloc(sizeof(*(stacks->b)));
 	if (stacks->b == NULL)
 	{
 		free(stacks->a);
@@ -118,6 +118,7 @@ int	main(int ac, char *av[])
 		if (input_is_valid(av[i]) == false
 			|| add_to_list(stacks.a, create_node(ft_atoi(av[i]))) == false)
 		{
+			free_memory(&stacks);
 			write(2, "Error\n", 6); //Error messages must be written to standard error (stderr)
 			return (1); //program failed
 		}

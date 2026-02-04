@@ -6,7 +6,7 @@
 #    By: ptsitova <ptsitova@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/10/14 08:30:18 by ptsitova      #+#    #+#                  #
-#    Updated: 2026/01/26 11:52:27 by ptsitova      ########   odam.nl          #
+#    Updated: 2026/02/04 12:02:49 by ptsitova      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,11 +46,11 @@ objects/:
 	mkdir -p $@
 
 $(NAME): $(OBJ)
-	ar -rcsv $@ $^
+	ar -rcs $@ $^
 
 bonus: $(OBJ_B) | $(NAME)
 	touch bonus
-	ar -rcsv $(NAME) $^
+	ar -rcs $(NAME) $^
 
 clean:
 	$(RM) $(OBJ)

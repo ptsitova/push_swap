@@ -46,9 +46,9 @@ for a in {0..2}; do
 					OPS=$(./push_swap $ARG)
 					COUNT=$(echo "$OPS" | wc -l)
 					if [ "$ARG" = "0 1 2" ]; then
-						CHECK=$(echo -n "$OPS" | ./checker_linux $ARG)
+						CHECK=$(echo -n "$OPS" | ./checker_Mac $ARG)
 					else
-						CHECK=$(echo "$OPS" | ./checker_linux $ARG)
+						CHECK=$(echo "$OPS" | ./checker_Mac $ARG)
 					fi
 					if [ "$CHECK" = "OK" ] || [ -z "$CHECK" ]; then
 						if [ "$COUNT" -gt "$MAX_OPS" ]; then
@@ -81,9 +81,9 @@ for a in {0..4}; do
 									OPS=$(./push_swap $ARG)
 									COUNT=$(echo "$OPS" | wc -l)
 									if [ "$ARG" = "0 1 2 3 4" ]; then
-										CHECK=$(echo -n "$OPS" | ./checker_linux $ARG)
+										CHECK=$(echo -n "$OPS" | ./checker_Mac $ARG)
 									else
-										CHECK=$(echo "$OPS" | ./checker_linux $ARG)
+										CHECK=$(echo "$OPS" | ./checker_Mac $ARG)
 									fi
 									if [ "$CHECK" = "OK" ] || [ -z "$CHECK" ]; then
 										TOTAL=$((TOTAL + COUNT))
@@ -112,7 +112,7 @@ for ((i=0; i<ITERATIONS; i++)) do
 	ARG=$(shuf -i 0-4000000 -n 100 | awk '{print $1 - 2000000}' | tr '\n' ' ')
 	OPS=$(./push_swap $ARG)
 	COUNT=$(echo "$OPS" | wc -l)
-	CHECK=$(echo "$OPS" | ./checker_linux $ARG)
+	CHECK=$(echo "$OPS" | ./checker_Mac $ARG)
 	if [ "$CHECK" = "OK" ] || [ -z "$CHECK" ]; then
 		TOTAL=$((TOTAL + COUNT))
 		if [ "$COUNT" -gt "$MAX_OPS" ]; then
@@ -132,7 +132,7 @@ for ((i=0; i<ITERATIONS; i++)) do
 	ARG=$(shuf -i 0-4000000 -n 500 | awk '{print $1 - 2000000}' | tr '\n' ' ')
 	OPS=$(./push_swap $ARG)
 	COUNT=$(echo "$OPS" | wc -l)
-	CHECK=$(echo "$OPS" | ./checker_linux $ARG)
+	CHECK=$(echo "$OPS" | ./checker_Mac $ARG)
 	if [ "$CHECK" = "OK" ] || [ -z "$CHECK" ]; then
 		TOTAL=$((TOTAL + COUNT))
 		if [ "$COUNT" -gt "$MAX_OPS" ]; then

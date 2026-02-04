@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/02/03 11:57:13 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/03 13:19:22 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 17:34:36 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,29 @@ void	total_operations_cost(t_stack *stack, int stack_length)
 	}
 }
 
-void	check_and_push(int src_len, t_stack *src, t_stacks *stacks)
+static void	check_for_same_rotation(t_node *ntp, t_stacks *stacks)
+{
+	if (ntp->rotate_function == ra
+			&& ntp->target_node->rotate_function == rb)
+		{
+			while (ntp != stacks->a->head
+					&& ntp->target_node != stacks->b->head)
+			{
+				rr(stacks);
+			}
+		}
+		if (ntp->rotate_function == rra
+				&& ntp->target_node->rotate_function == rrb)
+		{
+			while (ntp != stacks->a->head
+					&& ntp->target_node != stacks->b->head)
+			{
+				rrr(stacks);
+			}
+		}
+}
+
+void	rotate_and_push(int src_len, t_stack *src, t_stacks *stacks)
 {
 	t_node	*current;
 	t_node	*node_to_push;
@@ -71,16 +93,7 @@ void	check_and_push(int src_len, t_stack *src, t_stacks *stacks)
 				node_to_push = current->next;
 			current = current->next;
 		}
-		if (node_to_push->rotate_function == ra && node_to_push->target_node->rotate_function == rb)
-		{
-			while (node_to_push != stacks->a->head && node_to_push->target_node != stacks->b->head)
-				rr(stacks);
-		}
-		if (node_to_push->rotate_function == rra && node_to_push->target_node->rotate_function == rrb)
-		{
-			while (node_to_push != stacks->a->head && node_to_push->target_node != stacks->b->head)
-				rrr(stacks);
-		}
+		check_for_same_rotation(node_to_push, stacks);
 		while (node_to_push != stacks->a->head)
 			node_to_push->rotate_function(stacks);
 		while (node_to_push->target_node != stacks->b->head)
@@ -93,31 +106,3 @@ void	check_and_push(int src_len, t_stack *src, t_stacks *stacks)
 		node_to_push->target_node->rotate_function(stacks);
 	pa(stacks);
 }
-
-// void	check_and_push(int src_len, t_stack *src, t_stacks *stacks)
-// {
-// 	t_node	*current;
-// 	t_node	*node_to_push;
-
-// 	if (src->name == 'A')
-// 	{
-// 		current = stacks->a->head;
-// 		node_to_push = current;
-// 		while (src_len--)
-// 		{
-// 			if (node_to_push->cost_to_push > current->next->cost_to_push)
-// 				node_to_push = current->next;
-// 			current = current->next;
-// 		}
-// 		while (node_to_push != stacks->a->head)
-// 			node_to_push->rotate_function(stacks);
-// 		while (node_to_push->target_node != stacks->b->head)
-// 			node_to_push->target_node->rotate_function(stacks);
-// 		pb(stacks);
-// 		return ;
-// 	}
-// 	node_to_push = stacks->b->head;
-// 	while (node_to_push->target_node != stacks->a->head)
-// 		node_to_push->target_node->rotate_function(stacks);
-// 	pa(stacks);
-// }

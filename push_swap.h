@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2025/12/29 17:47:40 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/03 14:41:13 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 17:24:57 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,9 @@ void	target_node(int src_length, t_node *src, t_stack *dest);
 void	cost_to_top(t_stack *stack, void (*rotate_f)(t_stacks *),
 		void (*reverse_rotate_f)(t_stacks *));
 void	total_operations_cost(t_stack *stack, int stack_length);
-void	check_and_push(int src_len, t_stack *src, t_stacks *stacks);
+void	rotate_and_push(int src_len, t_stack *src, t_stacks *stacks);
 void	last_rotate(t_stacks *stacks);
-
+void	free_memory(t_stacks *stacks);
 void	check_stack(t_stack *stack);
 
 #endif

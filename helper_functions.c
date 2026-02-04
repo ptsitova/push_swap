@@ -6,7 +6,7 @@
 /*   By: ptsitova <ptsitova@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/01/27 14:47:02 by ptsitova      #+#    #+#                 */
-/*   Updated: 2026/02/03 15:26:28 by ptsitova      ########   odam.nl         */
+/*   Updated: 2026/02/04 17:17:09 by ptsitova      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,4 +88,31 @@ void	last_rotate(t_stacks *stacks)
 	rotate = close_to_head(stacks->a->head, 0, len);
 	while (stacks->a->head->index != 0)
 		rotate(stacks);
+}
+
+static void	free_stack(t_stack *stack)
+{
+	t_node	*current;
+	t_node	*tmp;
+
+	if (stack == NULL || stack->head == NULL)
+		return;
+	current = stack->head;
+	while (current->next != stack->head)
+	{
+		tmp = current->next;
+		free(current);
+		current = tmp;
+	}
+	free(current);
+}
+
+void	free_memory(t_stacks *stacks)
+{
+	if (stacks == NULL)
+		return;
+	free_stack(stacks->a);
+	free_stack(stacks->b);
+	free(stacks->a);
+	free(stacks->b);
 }
