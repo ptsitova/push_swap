@@ -29,8 +29,6 @@ SRC = push_swap.c \
 	check_stack.c \
 	smalloc.c
 
-
-
 OBJ = $(addprefix objects/, $(SRC:.c=.o))
 DEPS = $(OBJ:.o=.d)
 

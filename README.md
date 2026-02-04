@@ -1,4 +1,4 @@
- *This project has been created as part of the 42 curriculum by ptsitova*
+*This project has been created as part of the 42 curriculum by ptsitova*
 
 ## Description
 
@@ -25,12 +25,7 @@ This project focuses on:
 To compile the project, run:
 
 ```sh
-make tests
-```
-Or manually:
-
-```sh
-cc -Wall -Wextra -Werror push_swap.c
+make
 ```
 
 ### Execution
