@@ -57,7 +57,7 @@ int	min_index(t_stack *stack)
 	return (min->index);
 }
 
-void	*close_to_head(t_node *stack, int target_index, int length)
+t_rotate	close_to_head(t_node *stack, int target_index, int length)
 {
 	t_node	*current;
 	int		i;
@@ -73,14 +73,13 @@ void	*close_to_head(t_node *stack, int target_index, int length)
 		i++;
 		current = current->next;
 	}
-	
-	return (NULL);
+	return (ra);
 }
 
 void	last_rotate(t_stacks *stacks)
 {
-	void	(*rotate)(t_stacks *stacks);
-	int		len;
+	t_rotate	rotate;
+	int			len;
 
 	if (stack_sorted(stacks->a->head) == true)
 		return ;

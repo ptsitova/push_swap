@@ -39,22 +39,22 @@ static t_node	*find_target_in_src(t_node *src, t_stack *dest)
 
 static t_node	*find_target_in_dest(t_node *src, t_stack *dest)
 {
-	t_node	*b;
+	t_node	*current;
 	t_node	*max;
 	t_node	*closest;
 	
-	b = dest->head;
-	max = b;
+	current = dest->head;
+	max = current;
 	closest = NULL;
 	while (true)
 	{
-		if (b->index > max->index)
-			max = b;
-		if (b->index < src->index &&
-				(closest == NULL || b->index > closest->index))
-			closest = b;
-		b = b->next;
-		if (b == dest->head)
+		if (current->index > max->index)
+			max = current;
+		if (current->index < src->index &&
+				(closest == NULL || current->index > closest->index))
+			closest = current;
+		current = current->next;
+		if (current == dest->head)
 			break ;
 	}
 	if (closest != NULL)

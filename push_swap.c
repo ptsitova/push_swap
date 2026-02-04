@@ -38,8 +38,8 @@ static int	initialize_structs(t_stacks *stacks)
 
 static int	input_is_valid(char *input)
 {
-	int			i;
-	long		number;
+	int		i;
+	long	number;
 
 	if (!input || !*input)
 		return (false);
@@ -76,32 +76,45 @@ static t_node	*create_node(int input)
 	return (node);
 }
 
+static int	check_for_duplicates(int stack_length, t_node *current, t_node *new_node)
+{
+	while (stack_length > 0)
+	{
+		if (current->data == new_node->data) //check for duplicates
+		{
+			return (false);
+		}
+		current = current->next;
+		stack_length--;
+	}
+	return (true);
+}
+
 static int	add_to_list(t_stack *stack, t_node *new_node)
 {
-	t_node	*first_node;
 	t_node	*last_node;
 
-	first_node = stack->head;
-	if (first_node == NULL) // create a 1-node circle.
+	if (new_node == NULL)
+		return (false);
+	if (stack->head == NULL) // create a 1-node circle.
 	{
 		stack->head = new_node;
 		stack->head->next = new_node;
 		stack->head->previous = new_node;
+		stack->length++;
 		return (true);
 	}
-	while (first_node->next != stack->head) // traverse till last node in struct, used to count the length
+	if (check_for_duplicates(stack->length, stack->head, new_node) == false)
 	{
-		if (first_node->data == new_node->data) //check for duplicates
-			return (false);
-		first_node = first_node->next;
-	}
-	if (first_node->data == new_node->data)
+		free(new_node);
 		return (false);
-	last_node = first_node;
+	}
+	last_node = stack->head->previous;
 	last_node->next = new_node;
 	new_node->previous = last_node;
 	new_node->next = stack->head;
 	stack->head->previous = new_node;
+	stack->length++;
 	return (true);
 }
 
@@ -127,7 +140,7 @@ int	main(int ac, char *av[])
 	stacks.a->length = ac - 1;
 	assign_index_to_node(stacks.a);
 	sort_data(&stacks, stacks.a->length);
-	// check_stack(stacks.a);
+	free_memory(&stacks);
 	return (0);
 }
 

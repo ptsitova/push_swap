@@ -23,6 +23,10 @@ void	check_stack(t_stack *stack)
 	}
 	printf("------- %c -------\n", stack->name);
 	current = stack->head;
+	if (current == NULL) {
+		printf("empty stack\n");
+		return ;
+	}
 	if (current->next == current->previous) // prints the stack when there are only 2 elements in it
 	{
 		printf("nb: %i - index: %i\n", current->data, current->index);

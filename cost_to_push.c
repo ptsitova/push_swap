@@ -59,23 +59,23 @@ void	total_operations_cost(t_stack *stack, int stack_length)
 static void	check_for_same_rotation(t_node *ntp, t_stacks *stacks)
 {
 	if (ntp->rotate_function == ra
-			&& ntp->target_node->rotate_function == rb)
+		&& ntp->target_node->rotate_function == rb)
+	{
+		while (ntp != stacks->a->head
+			&& ntp->target_node != stacks->b->head)
 		{
-			while (ntp != stacks->a->head
-					&& ntp->target_node != stacks->b->head)
-			{
-				rr(stacks);
-			}
+			rr(stacks);
 		}
-		if (ntp->rotate_function == rra
-				&& ntp->target_node->rotate_function == rrb)
+	}
+	if (ntp->rotate_function == rra
+		&& ntp->target_node->rotate_function == rrb)
+	{
+		while (ntp != stacks->a->head
+			&& ntp->target_node != stacks->b->head)
 		{
-			while (ntp != stacks->a->head
-					&& ntp->target_node != stacks->b->head)
-			{
-				rrr(stacks);
-			}
+			rrr(stacks);
 		}
+	}
 }
 
 void	rotate_and_push(int src_len, t_stack *src, t_stacks *stacks)

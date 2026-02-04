@@ -23,7 +23,8 @@
 
 # define NOT_YET_SORTED -1
 
-typedef struct s_stacks t_stacks;
+typedef struct s_stacks	t_stacks;
+typedef void			(*t_rotate)(t_stacks *stacks);
 
 typedef struct s_node
 {
@@ -32,7 +33,7 @@ typedef struct s_node
 	struct s_node	*target_node;
 	int				cost_to_top;
 	int				cost_to_push;
-	void			(*rotate_function)(t_stacks *stacks);
+	t_rotate		rotate_function;
 	struct s_node	*previous; // pointer of the current node to the previous node
 	struct s_node	*next; // pointer of the current node to the next node
 }					t_node;
@@ -50,30 +51,30 @@ typedef struct s_stacks
 	t_stack *b;
 }				t_stacks;
 
-void	ra(t_stacks *stacks);
-void	rb(t_stacks *stacks);
-void	rr(t_stacks *stacks);
-void	rra(t_stacks *stacks);
-void	rrb(t_stacks *stacks);
-void	rrr(t_stacks *stacks);
-void	sa(t_stacks *stacks);
-void	sb(t_stacks *stacks);
-void	ss(t_stacks *stacks);
-void	pb(t_stacks *stacks);
-void	pa(t_stacks *stacks);
-void	assign_index_to_node(t_stack *stack);
-int		stack_sorted(t_node *stack);
-void	sort_data(t_stacks *stacks, int length);
-int		min_index(t_stack *stack);
-void	*close_to_head(t_node *stack, int target_index, int length);
-void	target_node(int src_length, t_node *src, t_stack *dest);
-void	cost_to_top(t_stack *stack, void (*rotate_f)(t_stacks *),
-		void (*reverse_rotate_f)(t_stacks *));
-void	total_operations_cost(t_stack *stack, int stack_length);
-void	rotate_and_push(int src_len, t_stack *src, t_stacks *stacks);
-void	last_rotate(t_stacks *stacks);
-void	free_memory(t_stacks *stacks);
-void	check_stack(t_stack *stack);
+void		ra(t_stacks *stacks);
+void		rb(t_stacks *stacks);
+void		rr(t_stacks *stacks);
+void		rra(t_stacks *stacks);
+void		rrb(t_stacks *stacks);
+void		rrr(t_stacks *stacks);
+void		sa(t_stacks *stacks);
+void		sb(t_stacks *stacks);
+void		ss(t_stacks *stacks);
+void		pb(t_stacks *stacks);
+void		pa(t_stacks *stacks);
+void		assign_index_to_node(t_stack *stack);
+int			stack_sorted(t_node *stack);
+void		sort_data(t_stacks *stacks, int length);
+int			min_index(t_stack *stack);
+t_rotate	close_to_head(t_node *stack, int target_index, int length);
+void		target_node(int src_length, t_node *src, t_stack *dest);
+void		cost_to_top(t_stack *stack,
+	t_rotate rotate_f, t_rotate reverse_rotate_f);
+void		total_operations_cost(t_stack *stack, int stack_length);
+void		rotate_and_push(int src_len, t_stack *src, t_stacks *stacks);
+void		last_rotate(t_stacks *stacks);
+void		free_memory(t_stacks *stacks);
+void		check_stack(t_stack *stack);
 
 #endif
 
